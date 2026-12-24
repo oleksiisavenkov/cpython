@@ -464,7 +464,8 @@ class BaseConfigurator(object):
         replaced by their converting alternatives. Strings are checked to
         see if they have a conversion format and are converted if they do.
         """
-        if not isinstance(value, ConvertingDict) and isinstance(value, dict):
+        if (not isinstance(value, ConvertingDict)
+                and isinstance(value, (dict, frozendict))):
             value = ConvertingDict(value)
             value.configurator = self
         elif not isinstance(value, ConvertingList) and isinstance(value, list):

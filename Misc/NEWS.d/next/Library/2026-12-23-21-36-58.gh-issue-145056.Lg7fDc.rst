@@ -1,0 +1,2 @@
+:func:`logging.config.dictConfig` now accepts configurations that use
+:class:`frozendict`.
