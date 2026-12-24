@@ -3408,28 +3408,6 @@ class ConfigDictTest(BaseTest):
         h = logging.getHandlerByName(name)
         self.assertIsInstance(h, cls)
 
-    def test_config_frozendict(self):
-        config = frozendict({
-            'version': 1,
-            'formatters': frozendict({
-                'form1': frozendict({'format': '%(levelname)s ++ %(message)s'}),
-            }),
-            'filters': frozendict({'filt1': frozendict({'name': ''})}),
-            'handlers': frozendict({
-                'hand1': frozendict({
-                    'class': 'logging.StreamHandler',
-                    'formatter': 'form1',
-                    'filters': ('filt1',),
-                    'stream': 'ext://sys.stdout',
-                }),
-            }),
-            'root': frozendict({'level': 'WARNING', 'handlers': ('hand1',)}),
-        })
-        with support.captured_stdout() as output:
-            self.apply_config(config)
-            logging.error('hello')
-            self.assertEqual(output.getvalue(), 'ERROR ++ hello\n')
-
     def test_config0_ok(self):
         # A simple config which overrides the default settings.
         with support.captured_stdout() as output:
@@ -4352,6 +4330,30 @@ class ConfigDictTest(BaseTest):
 
         handler = logging.getHandlerByName('custom')
         self.assertEqual(handler.custom_kwargs, custom_kwargs)
+
+    def test_config_frozendict(self):
+        config = frozendict({
+            'version': 1,
+            'formatters': frozendict({
+                'form1': frozendict({
+                    'format': '%(levelname)s ++ %(message)s',
+                }),
+            }),
+            'filters': frozendict({'filt1': frozendict({'name': ''})}),
+            'handlers': frozendict({
+                'hand1': frozendict({
+                    'class': 'logging.StreamHandler',
+                    'formatter': 'form1',
+                    'filters': ('filt1',),
+                    'stream': 'ext://sys.stdout',
+                }),
+            }),
+            'root': frozendict({'level': 'WARNING', 'handlers': ('hand1',)}),
+        })
+        with support.captured_stdout() as output:
+            self.apply_config(config)
+            logging.error('hello')
+            self.assertEqual(output.getvalue(), 'ERROR ++ hello\n')
 
 
 class ManagerTest(BaseTest):
