@@ -460,9 +460,10 @@ class BaseConfigurator(object):
 
     def convert(self, value):
         """
-        Convert values to an appropriate type. dicts, lists and tuples are
-        replaced by their converting alternatives. Strings are checked to
-        see if they have a conversion format and are converted if they do.
+        Convert values to an appropriate type. dicts, frozendicts, lists and
+        tuples are replaced by their converting alternatives. Strings are
+        checked to see if they have a conversion format and are converted if
+        they do.
         """
         if (not isinstance(value, ConvertingDict)
                 and isinstance(value, (dict, frozendict))):
