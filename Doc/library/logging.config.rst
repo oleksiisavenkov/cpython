@@ -72,10 +72,10 @@ in :mod:`logging` itself) and defining handlers which are declared either in
    this new subclass, and then :func:`dictConfig` could be called exactly as
    in the default, uncustomized state.
 
+   .. versionadded:: 3.2
+
    .. versionchanged:: next
       *config* can now contain :class:`frozendict` instances.
-
-   .. versionadded:: 3.2
 
 .. function:: fileConfig(fname, defaults=None, disable_existing_loggers=True, encoding=None)
 
